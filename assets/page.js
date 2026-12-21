@@ -104,7 +104,7 @@
       "truth.g1": "Annuaire de 99 fiches dans 12 wilayas, consultable hors ligne, en français et en arabe.",
       "truth.g2": "Recherche, filtres, favoris, fiches détaillées, appel, WhatsApp, site et localisation.",
       "truth.g3": "Module de devis et module de livraison, export et partage de fichiers, import Excel.",
-      "truth.g4": "Un spot publicitaire local pour Dalilphone est intégré à l’application : il fonctionne sans réseau et sans suivi.",
+      "truth.g4": "Un spot publicitaire local pour Dalilphone et des cartes « Sponsorisé » (téléphones, pièces et réparation) sont intégrés à l’application : ils fonctionnent sans réseau et sans suivi.",
       "truth.g5": "Aucun compte Dalilphone, aucune donnée envoyée automatiquement à NAMR-Tech.",
       "truth.limitsTitle": "Les limites à connaître",
       "truth.l1": "Les coordonnées proviennent de sources publiques et n’ont pas toutes été confirmées : vérifiez auprès du professionnel avant d’acheter ou de vous déplacer.",
@@ -136,7 +136,7 @@
       "faq.q6": "Les coordonnées des fournisseurs sont-elles garanties ?",
       "faq.a6": "Non. Les 99 fiches proviennent de sources publiques et certaines informations peuvent avoir changé. Vérifiez toujours auprès du professionnel avant un déplacement ou un achat. Chaque fiche indique sa source et permet de préparer un signalement.",
       "faq.q7": "Mes données sont-elles envoyées à NAMR-Tech ou à Google ?",
-      "faq.a7": "Non. L’application n’a pas de compte Dalilphone, pas de publicité en ligne et pas de mesure d’audience : le spot vidéo local fonctionne sans réseau. Vos favoris, devis et préférences restent sur votre téléphone. Seules les informations que vous nous envoyez volontairement (code appareil, coordonnées de commande) servent à la licence, au paiement et au support.",
+      "faq.a7": "Non. L’application n’a pas de compte Dalilphone, pas de publicité en ligne et pas de mesure d’audience : le spot vidéo local et les cartes « Sponsorisé » fonctionnent sans réseau. Vos favoris, devis et préférences restent sur votre téléphone. Seules les informations que vous nous envoyez volontairement (code appareil, coordonnées de commande) servent à la licence, au paiement et au support.",
       "faq.a7link": "Lire la politique de confidentialité",
 
       "footer.about": "Annuaire professionnel de la téléphonie et de la réparation en Algérie, édité par NAMR-Tech. 99 fiches issues de sources publiques dans 12 wilayas.",
@@ -149,8 +149,8 @@
       "footer.rights": "© {year} NAMR-Tech — Tous droits réservés",
 
       "wa.default": "Bonjour NAMR-Tech, je souhaite acheter Dalilphone pour Android (licence 1 appareil).",
-      "wa.single": "Bonjour NAMR-Tech, je veux la licence Dalilphone 1 appareil (version 1.8.2).",
-      "wa.pack": "Bonjour NAMR-Tech, je veux le pack Dalilphone 3 appareils (version 1.8.2).",
+      "wa.single": "Bonjour NAMR-Tech, je veux la licence Dalilphone 1 appareil (version 1.8.3).",
+      "wa.pack": "Bonjour NAMR-Tech, je veux le pack Dalilphone 3 appareils (version 1.8.3).",
       "wa.updates": "Bonjour NAMR-Tech, je veux l’option mises à jour + support pour Dalilphone.",
       "wa.install": "Bonjour NAMR-Tech, je souhaite une installation + prise en main de Dalilphone.",
       "wa.remove": "Bonjour NAMR-Tech, demande de correction / retrait d’une fiche Dalilphone : nom, wilaya, téléphone affiché, correction demandée.",
@@ -253,7 +253,7 @@
       "truth.g1": "دليل 99 بطاقة في 12 ولاية، يُتصفَّح دون إنترنت، بالفرنسية والعربية.",
       "truth.g2": "بحث، فلاتر، مفضلة، بطاقات مفصلة، اتصال، واتساب، موقع وخريطة.",
       "truth.g3": "وحدة عروض الأسعار ووحدة التوصيل، تصدير ومشاركة الملفات، استيراد Excel.",
-      "truth.g4": "إعلان محلي ذاتي الترويج لـ Dalilphone مدمج في التطبيق: يعمل دون إنترنت وبدون تتبع.",
+      "truth.g4": "إعلان محلي ذاتي الترويج لـ Dalilphone وبطاقات «برعاية» (هواتف، قطع غيار وإصلاح) مدمجة في التطبيق: تعمل دون إنترنت وبدون تتبع.",
       "truth.g5": "لا حساب Dalilphone ولا إرسال تلقائي لأي بيانات إلى NAMR-Tech.",
       "truth.limitsTitle": "حدود يجب معرفتها",
       "truth.l1": "بيانات الاتصال مأخوذة من مصادر عمومية ولم تُؤكَّد كلها: تحقق من المهني قبل الشراء أو التنقل.",
@@ -285,7 +285,7 @@
       "faq.q6": "هل بيانات اتصال المورّدين مضمونة؟",
       "faq.a6": "لا. البطاقات الـ99 مأخوذة من مصادر عمومية وقد تتغير بعض المعلومات. تحقق دائماً من المهني قبل التنقل أو الشراء. كل بطاقة تذكر مصدرها وتتيح إعداد إبلاغ.",
       "faq.q7": "هل تُرسل بياناتي إلى NAMR-Tech أو Google؟",
-      "faq.a7": "لا. التطبيق بلا حساب Dalilphone، بلا إعلانات عبر الإنترنت وبلا قياس جمهور: الإعلان المحلي يعمل دون إنترنت. مفضلتك وعروض أسعارك وتفضيلاتك تبقى على هاتفك. فقط ما ترسله لنا طوعاً (رمز الجهاز، بيانات الطلب) يُستعمل للرخصة والدفع والدعم.",
+      "faq.a7": "لا. التطبيق بلا حساب Dalilphone، بلا إعلانات عبر الإنترنت وبلا قياس جمهور: الإعلان المحلي وبطاقات «برعاية» تعمل دون إنترنت. مفضلتك وعروض أسعارك وتفضيلاتك تبقى على هاتفك. فقط ما ترسله لنا طوعاً (رمز الجهاز، بيانات الطلب) يُستعمل للرخصة والدفع والدعم.",
       "faq.a7link": "اقرأ سياسة الخصوصية",
 
       "footer.about": "دليل مهني للهاتف والإصلاح في الجزائر، تصدره NAMR-Tech. 99 بطاقة من مصادر عمومية في 12 ولاية.",
@@ -298,8 +298,8 @@
       "footer.rights": "© {year} NAMR-Tech — جميع الحقوق محفوظة",
 
       "wa.default": "مرحباً NAMR-Tech، أريد شراء Dalilphone لأندرويد (رخصة جهاز واحد).",
-      "wa.single": "مرحباً NAMR-Tech، أريد رخصة Dalilphone لجهاز واحد (الإصدار 1.8.2).",
-      "wa.pack": "مرحباً NAMR-Tech، أريد حزمة Dalilphone لـ3 أجهزة (الإصدار 1.8.2).",
+      "wa.single": "مرحباً NAMR-Tech، أريد رخصة Dalilphone لجهاز واحد (الإصدار 1.8.3).",
+      "wa.pack": "مرحباً NAMR-Tech، أريد حزمة Dalilphone لـ3 أجهزة (الإصدار 1.8.3).",
       "wa.updates": "مرحباً NAMR-Tech، أريد خيار التحديثات + الدعم لتطبيق Dalilphone.",
       "wa.install": "مرحباً NAMR-Tech، أريد خدمة التركيب والتدريب على استعمال Dalilphone.",
       "wa.remove": "مرحباً NAMR-Tech، طلب تصحيح / سحب بطاقة Dalilphone: الاسم، الولاية، الهاتف المعروض، التصحيح المطلوب.",
@@ -326,7 +326,7 @@
   function globalVars() {
     var min = cfgRaw("minAndroid");
     return {
-      version: String(C.version || "1.8.2"),
+      version: String(C.version || "1.8.3"),
       size: String(C.apkSize || "").trim(),
       minAndroid: min || (lang === "ar" ? "أندرويد 6.0 (API 23) أو أحدث" : "Android 6.0 (API 23) ou plus récent"),
       year: String(new Date().getFullYear())
@@ -445,7 +445,7 @@
   }
 
   function applyConfig() {
-    var version = String(C.version || "1.8.2");
+    var version = String(C.version || "1.8.3");
     var apkFile = String(C.apkFile || ("Dalilphone-v" + version + "-release.apk"));
     var sha = String(C.apkSha256 || "").trim().toUpperCase();
 
