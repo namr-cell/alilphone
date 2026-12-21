@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640" role="img" aria-labelledby="title desc">
+  <title id="title">Dalilphone</title>
+  <desc id="desc">Punaise de localisation bleu marine bordée d’orange avec une boussole et une aiguille orange.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#082d78"/>
+      <stop offset="1" stop-color="#061f59"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a00"/>
+      <stop offset="1" stop-color="#f23b00"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#orange)" d="M256 3C116 3 3 116 3 256c0 107 52 167 249 380l4 4 4-4c197-213 249-273 249-380C509 116 396 3 256 3Z"/>
+  <path fill="url(#navy)" d="M256 15C122 15 15 122 15 256c0 99 48 157 241 365 193-208 241-266 241-365C497 122 390 15 256 15Z"/>
+  <g transform="translate(0 18)">
+    <circle cx="256" cy="238" r="196" fill="#fff"/>
+    <path fill="url(#navy)" d="m256 75 35 121 87-64-55 85 119 21-119 21 55 85-87-64-35 121-35-121-87 64 55-85-119-21 119-21-55-85 87 64z"/>
+    <path fill="url(#orange)" d="m256 66 52 169-52-37-52 37z"/>
+    <circle cx="256" cy="238" r="52" fill="#fff"/>
+    <circle cx="256" cy="238" r="39" fill="url(#navy)"/>
+    <circle cx="256" cy="238" r="22" fill="#fff"/>
+  </g>
+</svg>
