@@ -17,8 +17,8 @@
   })();
 
   var TITLES = {
-    fr: "Politique de confidentialité — Dalilphone Android 1.8.1 | NAMR-Tech",
-    ar: "سياسة الخصوصية — Dalilphone أندرويد 1.8.1 | NAMR-Tech"
+    fr: "Politique de confidentialité — Dalilphone Android 1.8.2 | NAMR-Tech",
+    ar: "سياسة الخصوصية — Dalilphone أندرويد 1.8.2 | NAMR-Tech"
   };
 
   var TBD = {
