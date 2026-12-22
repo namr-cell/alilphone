@@ -10,7 +10,9 @@
 
   var I18N = {
     fr: {
-      "doc.title": "Dalilphone Android {version} — Télécharger l’APK officiel | NAMR-Tech",
+      "doc.title": "Dalilphone Android {version} — Annuaire téléphonie et réparation en Algérie | NAMR-Tech",
+      "seo.title": "Dalilphone Android {version} — Annuaire téléphonie et réparation en Algérie",
+      "seo.desc": "99 fiches dans 12 wilayas : grossistes, boutiques, réparateurs et centres de formation GSM, en français et en arabe, sans Internet. Licence par appareil : 4 900 DA.",
       "a11y.skip": "Aller au téléchargement",
       "a11y.nav": "Navigation principale",
       "brand.tag": "par NAMR-Tech",
@@ -159,7 +161,9 @@
     },
 
     ar: {
-      "doc.title": "Dalilphone أندرويد {version} — تحميل APK الرسمي | NAMR-Tech",
+      "doc.title": "Dalilphone أندرويد {version} — دليل الهاتف والإصلاح في الجزائر | NAMR-Tech",
+      "seo.title": "Dalilphone أندرويد {version} — دليل الهاتف والإصلاح في الجزائر",
+      "seo.desc": "99 بطاقة في 12 ولاية: تجار جملة، محلات، مصلحون ومراكز تكوين GSM، بالفرنسية والعربية ودون إنترنت. رخصة لكل جهاز: 4 900 دج.",
       "a11y.skip": "الانتقال إلى التحميل",
       "a11y.nav": "التنقل الرئيسي",
       "brand.tag": "من NAMR-Tech",
@@ -420,12 +424,30 @@
     return t(key);
   }
 
+  function applySeo(base) {
+    var path = window.location.pathname.replace(/index\.html$/, "");
+    var url = window.location.origin + path + (lang === "ar" ? "?lang=ar" : "");
+    var setAttr = function (selector, attr, value) {
+      var el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+    setAttr('link[rel="canonical"]', "href", url);
+    setAttr('meta[property="og:url"]', "content", url);
+    setAttr('meta[property="og:locale"]', "content", lang === "ar" ? "ar_DZ" : "fr_FR");
+    setAttr('meta[property="og:locale:alternate"]', "content", lang === "ar" ? "fr_FR" : "ar_DZ");
+    setAttr('meta[property="og:title"]', "content", t("seo.title", base));
+    setAttr('meta[property="og:description"]', "content", t("seo.desc", base));
+    setAttr('meta[name="twitter:title"]', "content", t("seo.title", base));
+    setAttr('meta[name="twitter:description"]', "content", t("seo.desc", base));
+  }
+
   function applyI18n() {
     var html = document.documentElement;
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
     var base = globalVars();
     document.title = t("doc.title", base);
+    applySeo(base);
 
     $$("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"), varsFor(el, base));

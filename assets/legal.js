@@ -21,6 +21,34 @@
     ar: "سياسة الخصوصية — Dalilphone أندرويد 1.8.3 | NAMR-Tech"
   };
 
+  var SEO = {
+    fr: {
+      title: "Politique de confidentialité — Dalilphone Android 1.8.3 | NAMR-Tech",
+      desc: "Données locales uniquement, licence hors ligne, publicités locales sans suivi, aucune mesure d’audience. Droits des personnes concernées (loi n° 18-07)."
+    },
+    ar: {
+      title: "سياسة الخصوصية — Dalilphone أندرويد 1.8.3 | NAMR-Tech",
+      desc: "بيانات محلية فقط، رخصة دون إنترنت، إعلانات محلية بدون تتبع، وبدون قياس جمهور. حقوق الأشخاص المعنيين (القانون 18-07)."
+    }
+  };
+
+  function applySeo() {
+    var path = window.location.pathname.replace(/\/index\.html$/, "/");
+    var url = window.location.origin + path + (lang === "ar" ? "?lang=ar" : "");
+    var setAttr = function (selector, attr, value) {
+      var el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+    setAttr('link[rel="canonical"]', "href", url);
+    setAttr('meta[property="og:url"]', "content", url);
+    setAttr('meta[property="og:locale"]', "content", lang === "ar" ? "ar_DZ" : "fr_FR");
+    setAttr('meta[property="og:locale:alternate"]', "content", lang === "ar" ? "fr_FR" : "ar_DZ");
+    setAttr('meta[property="og:title"]', "content", SEO[lang].title);
+    setAttr('meta[property="og:description"]', "content", SEO[lang].desc);
+    setAttr('meta[name="twitter:title"]', "content", SEO[lang].title);
+    setAttr('meta[name="twitter:description"]', "content", SEO[lang].desc);
+  }
+
   var TBD = {
     fr: { legal: "NAMR-Tech — Alger — techr3625@gmail.com — +213 652 758 003", contact: "Coordonnées de contact à compléter dans assets/config.js avant publication (WhatsApp et e-mail).", wa: "Bonjour NAMR-Tech, demande au titre de la politique de confidentialité Dalilphone." },
     ar: { legal: "NAMR-Tech — الجزائر — techr3625@gmail.com — +213 652 758 003", contact: "بيانات الاتصال تُستكمل في assets/config.js قبل النشر (واتساب والبريد الإلكتروني).", wa: "مرحباً NAMR-Tech، طلب بخصوص سياسة الخصوصية لـ Dalilphone." }
@@ -38,6 +66,7 @@
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = TITLES[lang];
+    applySeo();
 
     $$("[data-legal-lang]").forEach(function (block) {
       block.hidden = block.getAttribute("data-legal-lang") !== lang;

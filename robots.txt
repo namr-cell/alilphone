@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soufellou-cell.github.io/alilphone/sitemap.xml
