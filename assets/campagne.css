@@ -1,0 +1,508 @@
+/* Compléments de style pour la page Campagne Dalilphone (FR / AR).
+   S'appuie sur assets/page.css (mêmes variables, mêmes composants). */
+
+/* ----------------------------------------------------------------------------
+   Héro sombre
+   ---------------------------------------------------------------------------- */
+
+.camp-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 40px;
+  color: #fff;
+  background:
+    radial-gradient(820px 520px at 88% 8%, rgba(255, 122, 54, 0.34), transparent 62%),
+    radial-gradient(680px 520px at 4% 100%, rgba(50, 120, 255, 0.3), transparent 62%),
+    linear-gradient(135deg, #082d78 0%, #061f59 100%);
+}
+
+.camp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at 28% 38%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(circle at 28% 38%, #000 0%, transparent 76%);
+}
+
+.camp-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 42px;
+  align-items: center;
+}
+
+.eyebrow-on-dark {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #eaf1ff;
+}
+
+.camp-hero h1 {
+  max-width: 20ch;
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: clamp(2.05rem, 4.2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.camp-hero .lead {
+  max-width: 60ch;
+  margin: 0 0 26px;
+  color: #d9e4fb;
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+.btn-on-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.btn-on-dark:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+  color: #fff;
+}
+
+.camp-hero .btn-primary {
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55);
+}
+
+.camp-hero .contact-missing {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffe2b8;
+}
+
+.camp-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 18px 0 0;
+  color: #c7d6f4;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.camp-hero-note strong {
+  color: #ffb185;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.camp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+}
+
+.camp-stats strong {
+  display: block;
+  color: #fff;
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.camp-stats span {
+  display: block;
+  margin-top: 3px;
+  color: #b9c9e8;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.camp-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camp-hero-visual::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 54, 0.5) 0%, rgba(255, 122, 54, 0) 68%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.camp-hero .phone {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 44px 80px -28px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+}
+
+.camp-hero-disclaimer {
+  position: relative;
+  margin: 34px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #aebfe2;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------------------
+   Fonctionnalités
+   ---------------------------------------------------------------------------- */
+
+.camp-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.camp-feature {
+  padding: 24px 20px;
+  box-shadow: 0 16px 38px -30px rgba(8, 45, 120, 0.35);
+}
+
+.camp-feature-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 13px;
+  background: var(--navy-050);
+  color: var(--navy);
+}
+
+.camp-feature-ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.camp-feature h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.camp-feature p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.68;
+}
+
+.camp-alert {
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding: 14px 18px;
+  border: 1px solid #f0d08f;
+  border-radius: 14px;
+  background: #fff8e9;
+  color: #7a4700;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.camp-alert strong {
+  color: #5e3600;
+  font-weight: 800;
+}
+
+/* ----------------------------------------------------------------------------
+   Téléchargement APK (dans la section Installation)
+   ---------------------------------------------------------------------------- */
+
+.camp-download {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 28px;
+  align-items: center;
+  margin-top: 34px;
+  padding: 24px 28px;
+  border: 1px solid #cfdbef;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 24px 55px -38px rgba(8, 45, 120, 0.42);
+  scroll-margin-top: 90px;
+}
+
+.camp-download .kicker {
+  margin-bottom: 4px;
+}
+
+.camp-download h3 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.camp-download .small {
+  margin: 0;
+}
+
+.camp-download-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.camp-download .verify {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.camp-download .sha-block {
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-top: 10px;
+}
+
+.camp-download .verify p:last-child {
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   Appel final
+   ---------------------------------------------------------------------------- */
+
+.camp-final {
+  position: relative;
+  overflow: hidden;
+  padding: 62px 0;
+  color: #fff;
+  background:
+    radial-gradient(600px 380px at 90% 20%, rgba(255, 122, 54, 0.34), transparent 65%),
+    linear-gradient(135deg, #082d78 0%, #061f59 100%);
+}
+
+.camp-final-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 28px 42px;
+  align-items: center;
+}
+
+.camp-final h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.camp-final p {
+  margin: 0;
+  color: #d3e0f8;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.kicker-on-dark {
+  color: #ffb185;
+}
+
+.camp-final-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.camp-final .btn-primary {
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55);
+}
+
+.btn-link-on-dark {
+  background: transparent;
+  color: #dbe6ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-link-on-dark:hover {
+  color: #fff;
+}
+
+/* ----------------------------------------------------------------------------
+   Barre d'action mobile (WhatsApp)
+   ---------------------------------------------------------------------------- */
+
+.camp-sticky {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+   Arabe / RTL
+   ---------------------------------------------------------------------------- */
+
+[dir="rtl"] .camp-hero h1 {
+  max-width: 22ch;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .camp-hero .lead {
+  line-height: 1.95;
+}
+
+[dir="rtl"] .camp-final h2,
+[dir="rtl"] .camp-feature h3,
+[dir="rtl"] .camp-download h3 {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .camp-final h2 {
+  line-height: 1.45;
+}
+
+[dir="rtl"] .camp-stats strong,
+[dir="rtl"] .camp-hero-note strong {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .camp-feature p,
+[dir="rtl"] .camp-alert,
+[dir="rtl"] .camp-hero-note,
+[dir="rtl"] .camp-final p {
+  line-height: 1.9;
+}
+
+/* ----------------------------------------------------------------------------
+   Adaptatif
+   ---------------------------------------------------------------------------- */
+
+@media (max-width: 1040px) {
+  .camp-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .camp-hero {
+    padding: 42px 0 34px;
+  }
+
+  .camp-hero-grid,
+  .camp-final-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-hero-visual {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body.campaign {
+    padding-bottom: 84px;
+  }
+
+  .camp-sticky:not([hidden]) {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 -14px 30px -20px rgba(8, 45, 120, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .camp-sticky-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .camp-sticky-info strong {
+    color: var(--navy);
+    font-size: 0.98rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .camp-sticky-info span {
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .camp-sticky .btn {
+    flex: none;
+    padding: 11px 16px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .camp-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .camp-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-download {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+  }
+
+  .camp-download-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .camp-download-actions .btn {
+    flex: 1 1 220px;
+  }
+
+  .camp-final {
+    padding: 48px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .camp-sticky-info {
+    display: none;
+  }
+
+  .camp-sticky .btn {
+    flex: 1;
+  }
+}
+
+@media print {
+  body.campaign {
+    padding-bottom: 0;
+  }
+
+  .camp-sticky {
+    display: none !important;
+  }
+}

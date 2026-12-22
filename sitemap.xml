@@ -16,6 +16,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://soufellou-cell.github.io/alilphone/"/>
   </url>
   <url>
+    <loc>https://soufellou-cell.github.io/alilphone/campagne/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://soufellou-cell.github.io/alilphone/campagne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://soufellou-cell.github.io/alilphone/campagne/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soufellou-cell.github.io/alilphone/campagne/"/>
+  </url>
+  <url>
+    <loc>https://soufellou-cell.github.io/alilphone/campagne/?lang=ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://soufellou-cell.github.io/alilphone/campagne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://soufellou-cell.github.io/alilphone/campagne/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soufellou-cell.github.io/alilphone/campagne/"/>
+  </url>
+  <url>
     <loc>https://soufellou-cell.github.io/alilphone/politique-confidentialite.html</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://soufellou-cell.github.io/alilphone/politique-confidentialite.html"/>
