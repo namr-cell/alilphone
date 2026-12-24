@@ -292,11 +292,15 @@
                 </div>
                 <div class="cmd-field">
                   <label for="f-wilaya" data-i18n="form.wilaya">Wilaya</label>
-                  <input id="f-wilaya" name="wilaya" type="text" maxlength="40" autocomplete="address-level1" placeholder="Ex. : Alger" data-i18n-placeholder="form.wilayaPh" required>
+                  <select id="f-wilaya" name="wilaya" autocomplete="address-level1" required>
+                    <option value="">Choisissez votre wilaya</option>
+                  </select>
                 </div>
                 <div class="cmd-field">
                   <label for="f-commune" data-i18n="form.commune">Commune</label>
-                  <input id="f-commune" name="commune" type="text" maxlength="60" autocomplete="address-level2" placeholder="Ex. : Bab Ezzouar" data-i18n-placeholder="form.communePh" required>
+                  <select id="f-commune" name="commune" autocomplete="address-level2" required disabled>
+                    <option value="">Choisissez d’abord la wilaya</option>
+                  </select>
                 </div>
                 <div class="cmd-field full">
                   <label for="f-address" data-i18n="form.address">Adresse de livraison</label>
@@ -472,6 +476,7 @@
   </footer>
 
   <script src="../assets/config.js"></script>
+  <script src="../assets/communes-dz.js"></script>
   <script src="../assets/commander.js"></script>
 </body>
 </html>

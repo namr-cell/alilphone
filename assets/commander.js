@@ -8,6 +8,8 @@
   "use strict";
 
   var C = window.DALILPHONE_CONFIG || {};
+  /* Référentiel local des 69 wilayas et 1 541 communes (assets/communes-dz.js). */
+  var WILAYAS = Array.isArray(window.DALILPHONE_WILAYAS) ? window.DALILPHONE_WILAYAS : [];
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -64,9 +66,10 @@
       "form.phone": "Téléphone / WhatsApp",
       "form.phonePh": "Ex. : 0550 00 00 00",
       "form.wilaya": "Wilaya",
-      "form.wilayaPh": "Ex. : Alger",
+      "form.wilayaPh": "Choisissez votre wilaya",
       "form.commune": "Commune",
-      "form.communePh": "Ex. : Bab Ezzouar",
+      "form.communePh": "Choisissez votre commune",
+      "form.communeFirstPh": "Choisissez d’abord la wilaya",
       "form.address": "Adresse de livraison",
       "form.addressPh": "Rue, quartier, point de repère",
       "form.device": "Code(s) appareil (facultatif)",
@@ -76,8 +79,8 @@
       "form.errOffer": "Choisissez une seule offre principale : répondez Oui à l’une des deux offres, l’autre doit rester Non.",
       "form.errName": "Indiquez votre nom ou raison sociale.",
       "form.errPhone": "Indiquez votre numéro de téléphone / WhatsApp.",
-      "form.errWilaya": "Indiquez votre wilaya.",
-      "form.errCommune": "Indiquez votre commune.",
+      "form.errWilaya": "Choisissez votre wilaya.",
+      "form.errCommune": "Choisissez votre commune.",
       "form.errAddress": "Indiquez votre adresse de livraison.",
 
       "summary.title": "Résumé de la commande",
@@ -222,9 +225,10 @@
       "form.phone": "الهاتف / واتساب",
       "form.phonePh": "مثال: 0550 00 00 00",
       "form.wilaya": "الولاية",
-      "form.wilayaPh": "مثال: الجزائر",
+      "form.wilayaPh": "اختر ولايتك",
       "form.commune": "البلدية",
-      "form.communePh": "مثال: باب الزوار",
+      "form.communePh": "اختر بلديتك",
+      "form.communeFirstPh": "اختر الولاية أولاً",
       "form.address": "عنوان التوصيل",
       "form.addressPh": "الشارع، الحي، علامة مميزة",
       "form.device": "رمز (رموز) الجهاز (اختياري)",
@@ -234,8 +238,8 @@
       "form.errOffer": "اختر عرضاً رئيسياً واحداً: أجب «نعم» لأحد العرضين، ويجب أن يبقى الآخر «لا».",
       "form.errName": "أدخل اسمك أو اسم المحل أو الشركة.",
       "form.errPhone": "أدخل رقم هاتفك / واتساب.",
-      "form.errWilaya": "أدخل ولايتك.",
-      "form.errCommune": "أدخل بلديتك.",
+      "form.errWilaya": "اختر ولايتك.",
+      "form.errCommune": "اختر بلديتك.",
       "form.errAddress": "أدخل عنوان التوصيل.",
 
       "summary.title": "ملخص الطلب",
@@ -534,6 +538,90 @@
     { el: addressInput, error: "form.errAddress" }
   ];
 
+  /* Listes déroulantes wilaya -> commune (données locales, aucun appel réseau).
+     La valeur enregistrée est le code ; le message reprend le libellé de la
+     langue affichée (FR ou AR). */
+  var wilayaByCode = {};
+  var communeByCode = {};
+  WILAYAS.forEach(function (row) {
+    var code = String(row[0]);
+    var communes = Array.isArray(row[3]) ? row[3] : [];
+    wilayaByCode[code] = { code: code, fr: String(row[1]), ar: String(row[2]), communes: communes };
+    communes.forEach(function (c) { communeByCode[String(c[0])] = c; });
+  });
+
+  function localizedName(row, frIndex, arIndex) {
+    return lang === "ar" ? String(row[arIndex]) : String(row[frIndex]);
+  }
+
+  function resetSelect(select, placeholderText) {
+    while (select.firstChild) select.removeChild(select.firstChild);
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = placeholderText;
+    select.appendChild(placeholder);
+  }
+
+  function fillWilayaOptions() {
+    if (!wilayaInput) return;
+    var previous = wilayaInput.value;
+    resetSelect(wilayaInput, t("form.wilayaPh"));
+    WILAYAS.forEach(function (row) {
+      var option = document.createElement("option");
+      option.value = String(row[0]);
+      option.textContent = localizedName(row, 1, 2);
+      wilayaInput.appendChild(option);
+    });
+    wilayaInput.value = previous && wilayaByCode[previous] ? previous : "";
+  }
+
+  function fillCommuneOptions() {
+    if (!communeInput) return;
+    var previous = communeInput.value;
+    var wilaya = wilayaByCode[wilayaInput ? wilayaInput.value : ""];
+    if (!wilaya) {
+      resetSelect(communeInput, t("form.communeFirstPh"));
+      communeInput.disabled = true;
+      communeInput.value = "";
+      return;
+    }
+    resetSelect(communeInput, t("form.communePh"));
+    wilaya.communes.forEach(function (c) {
+      var option = document.createElement("option");
+      option.value = String(c[0]);
+      option.textContent = localizedName(c, 1, 2);
+      communeInput.appendChild(option);
+    });
+    communeInput.disabled = false;
+    communeInput.value = previous && communeInWilaya(wilaya, previous) ? previous : "";
+  }
+
+  function communeInWilaya(wilaya, code) {
+    if (!wilaya || !code) return false;
+    var found = false;
+    wilaya.communes.forEach(function (c) { if (String(c[0]) === String(code)) found = true; });
+    return found;
+  }
+
+  function refreshGeoOptions() {
+    fillWilayaOptions();
+    fillCommuneOptions();
+  }
+
+  function selectedWilayaName() {
+    var wilaya = wilayaByCode[wilayaInput ? wilayaInput.value : ""];
+    return wilaya ? (lang === "ar" ? wilaya.ar : wilaya.fr) : "";
+  }
+
+  function selectedCommuneName() {
+    var wilaya = wilayaByCode[wilayaInput ? wilayaInput.value : ""];
+    if (!wilaya || !communeInput) return "";
+    var code = String(communeInput.value);
+    var found = communeByCode[code];
+    if (!found || !communeInWilaya(wilaya, code)) return "";
+    return localizedName(found, 1, 2);
+  }
+
   function cleanLine(value, max) {
     return String(value || "")
       .replace(/[\u0000-\u001f\u007f]/g, " ")
@@ -717,8 +805,8 @@
     lines.push("");
     lines.push(t("msg.name") + " " + cleanLine(nameInput ? nameInput.value : "", 80));
     lines.push(t("msg.phone") + " " + ltr(phone));
-    lines.push(t("msg.wilaya") + " " + cleanLine(wilayaInput ? wilayaInput.value : "", 40));
-    lines.push(t("msg.commune") + " " + cleanLine(communeInput ? communeInput.value : "", 60));
+    lines.push(t("msg.wilaya") + " " + cleanLine(selectedWilayaName(), 80));
+    lines.push(t("msg.commune") + " " + cleanLine(selectedCommuneName(), 80));
     lines.push(t("msg.address") + " " + cleanLine(addressInput ? addressInput.value : "", 160));
     lines.push("");
     lines.push(t("msg.delivery", { carrier: carrierName(), coverage: coverageText() }));
@@ -768,6 +856,7 @@
 
   function handleFormChange(event) {
     var target = event && event.target;
+    if (target === wilayaInput) fillCommuneOptions();
     if (target && target.checked && target.name === "offer_single" && target.value === "yes") {
       setRadio("offer_pack", "no");
     } else if (target && target.checked && target.name === "offer_pack" && target.value === "yes") {
@@ -826,6 +915,7 @@
   function applyAll() {
     applyI18n();
     applyConfig();
+    refreshGeoOptions();
     updateChoices();
     updateSummary();
     if (!errorsBox.hidden) renderErrorKeys(lastErrorKeys);
