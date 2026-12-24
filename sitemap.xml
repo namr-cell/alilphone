@@ -30,6 +30,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://namr-cell.github.io/alilphone/campagne/"/>
   </url>
   <url>
+    <loc>https://namr-cell.github.io/alilphone/commander/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://namr-cell.github.io/alilphone/commander/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://namr-cell.github.io/alilphone/commander/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://namr-cell.github.io/alilphone/commander/"/>
+  </url>
+  <url>
+    <loc>https://namr-cell.github.io/alilphone/commander/?lang=ar</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://namr-cell.github.io/alilphone/commander/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://namr-cell.github.io/alilphone/commander/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://namr-cell.github.io/alilphone/commander/"/>
+  </url>
+  <url>
     <loc>https://namr-cell.github.io/alilphone/politique-confidentialite.html</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://namr-cell.github.io/alilphone/politique-confidentialite.html"/>

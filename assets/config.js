@@ -13,6 +13,9 @@
                  legalLineAr est facultatif (reprend legalLine si vide).
    - prix : texte libre, identique dans les deux langues, ou renseignez
             priceSingleAr, pricePackAr, etc. pour un libellé arabe distinct.
+   - deliveryCoverageFr / deliveryCoverageAr : zone de livraison annoncée
+                (69 wilayas et plus de 1 500 communes), reprise sur la page
+                /commander/ et dans le message de commande WhatsApp.
    - champs « ...Fr » / « ...Ar » : texte à insérer dans les phrases de la page
                 (durée, modalités). Le champ ...Ar reprend le ...Fr si vide.
    - whatsappMessageFr / Ar : message personnalisé du bouton principal
@@ -48,6 +51,8 @@ window.DALILPHONE_CONFIG = {
   /* --- Livraison (HHD Express) --- */
   carrierFr: "HHD Express",
   carrierAr: "HHD Express",
+  deliveryCoverageFr: "69 wilayas et plus de 1 500 communes",
+  deliveryCoverageAr: "69 ولاية وأكثر من 1 500 بلدية",
 
   /* --- Durées et conditions pratiques (validées) --- */
   supportTermFr: "3 mois inclus à compter de l'activation",      // durée support/mises à jour incluse (texte libre)
