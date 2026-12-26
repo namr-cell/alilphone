@@ -58,6 +58,19 @@
       "why.noteTitle": "À savoir :",
       "why.note": "les 99 fiches proviennent de sources publiques et n’ont pas toutes été confirmées. Vérifiez toujours auprès du professionnel avant un achat ou un déplacement.",
 
+      "shots.kicker": "Aperçu réel de l’application",
+      "shots.title": "Trois écrans réels de Dalilphone",
+      "shots.lead": "Captures d’écran réelles de l’application Android : l’annuaire, une fiche fournisseur et le module de devis.",
+      "shots.alt1": "Écran « Fournisseurs de téléphonie » de Dalilphone : filtres et fiche GR PHONE 31 à Oran.",
+      "shots.cap1t": "L’annuaire",
+      "shots.cap1p": "Recherchez par produit, marque, wilaya ou commune et filtrez les fournisseurs.",
+      "shots.alt2": "Fiche fournisseur Accesso à Mila dans Dalilphone : activité, spécialités et coordonnées publiées.",
+      "shots.cap2t": "La fiche fournisseur",
+      "shots.cap2p": "Activité, spécialités, coordonnées publiées et liens utiles, consultables hors ligne.",
+      "shots.alt3": "Écran « Créer un devis » de Dalilphone : formulaire de devis professionnel en PDF.",
+      "shots.cap3t": "Le module de devis",
+      "shots.cap3p": "Préparez un devis professionnel en PDF, enregistrez-le ou envoyez-le sur WhatsApp.",
+
       "steps.kicker": "Commande et activation",
       "steps.title": "Quatre étapes, sans compte",
       "steps.s1t": "Téléchargez et installez",
@@ -219,6 +232,19 @@
       "why.f4p": "الدليل والمفضلة وعروض الأسعار والتفضيلات تبقى على جهازك. لا حساب Dalilphone ولا قياس جمهور.",
       "why.noteTitle": "تنبيه:",
       "why.note": "البطاقات الـ99 مأخوذة من مصادر عمومية ولم تُؤكَّد كلها. تحقق دائماً من المهني قبل الشراء أو التنقل.",
+
+      "shots.kicker": "نظرة حقيقية على التطبيق",
+      "shots.title": "ثلاث شاشات حقيقية من Dalilphone",
+      "shots.lead": "لقطات شاشة حقيقية لتطبيق أندرويد: الدليل، بطاقة مورّد، ووحدة عروض الأسعار.",
+      "shots.alt1": "شاشة «مورّدو الهواتف» في Dalilphone: عوامل التصفية وبطاقة GR PHONE 31 في وهران.",
+      "shots.cap1t": "الدليل",
+      "shots.cap1p": "ابحث حسب المنتوج أو الماركة أو الولاية أو البلدية، ثم صفِّ المورّدين.",
+      "shots.alt2": "بطاقة المورّد Accesso في ميلة داخل Dalilphone: النشاط والتخصصات وبيانات الاتصال المنشورة.",
+      "shots.cap2t": "بطاقة المورّد",
+      "shots.cap2p": "النشاط، التخصصات، بيانات الاتصال المنشورة والروابط المفيدة، متاحة دون إنترنت.",
+      "shots.alt3": "شاشة «إنشاء عرض سعر» في Dalilphone: نموذج عرض سعر مهني بصيغة PDF.",
+      "shots.cap3t": "وحدة عروض الأسعار",
+      "shots.cap3p": "أنشئ عرض سعر مهنياً بصيغة PDF، واحفظه أو أرسله عبر واتساب.",
 
       "steps.kicker": "الطلب والتفعيل",
       "steps.title": "أربع خطوات، بدون حساب",
@@ -501,6 +527,9 @@
     });
     $$("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"), base));
+    });
+    $$("[data-i18n-alt]").forEach(function (el) {
+      el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"), base));
     });
     $$("[data-cfg-text]").forEach(function (el) {
       el.textContent = cfgText(el.getAttribute("data-cfg-text"));
